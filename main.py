@@ -7,6 +7,7 @@ from fastapi import Depends, HTTPException, status
 from models import Base
 from responses import UserCreateBody, ResponseCreateUser, UserCreateResponse
 from operations import add_user
+import security
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -14,6 +15,8 @@ async def lifespan(app: FastAPI):
 	yield
 
 app = FastAPI(title="Saas Application", lifespan=lifespan)
+
+app.include_router(security.router)
 
 @app.post(
 	"/register/user",

@@ -20,3 +20,15 @@ def session():
 	yield db_session
 	Base.metadata.drop_all(bind=engine)
 	db_session.close()
+
+@pytest.fixture(scope="function")
+def fill_database_session(session):
+	session.add(
+		User(
+			username = "ar",
+			email = "ar@gmail.com",
+			hashed_password = pwd_context.hash("ar12345")
+		)
+	)
+	session.commit()
+	yield session

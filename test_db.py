@@ -1,4 +1,4 @@
-from operations import add_user
+from operations import add_user, get_user
 from models import User
 
 def test_add_user_into_the_database(session):
@@ -14,3 +14,9 @@ def test_add_user_into_the_database(session):
 		.first()
 		== user
 	)
+
+def test_get_user_by_username(fill_database):
+	user = get_user(fill_database, "ar")
+
+	assert user.username == "ar"
+	assert user.email == "ar@gmail.com"

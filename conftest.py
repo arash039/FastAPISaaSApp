@@ -2,7 +2,7 @@ import pytest
 from passlib.context import CryptContext
 from sqlalchemy import create_engine, QueuePool
 from sqlalchemy.orm import sessionmaker
-from models import Base, User
+from models import Base, User, Role
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -27,7 +27,17 @@ def fill_database_session(session):
 		User(
 			username = "ar",
 			email = "ar@gmail.com",
-			hashed_password = pwd_context.hash("ar12345")
+			hashed_password = pwd_context.hash("ar12345"),
+			role = Role.premium
+		)
+	)
+
+	session.add(
+		User(
+			username = "normal",
+			email = "normal@gmail.com",
+			hashed_password = pwd_context.hash("12345"),
+			role = Role.basic
 		)
 	)
 	session.commit()

@@ -1,7 +1,7 @@
 from passlib.context import CryptContext
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from models import User
+from models import User, Role
 from email_validator import validate_email, EmailNotValidError
 
 pwd_context = CryptContext(
@@ -12,13 +12,15 @@ def add_user(
 		session: Session,
 		username: str,
 		password: str,
-		email: str
+		email: str,
+		role: Role = Role.basic
 ) -> User | None:
 	hashed_password = pwd_context.hash(password)
 	db_user = User(
 		username = username,
 		email = email,
-		hashed_password = hashed_password
+		hashed_password = hashed_password,
+		role = role
 	)
 	session.add(db_user)
 	try: 

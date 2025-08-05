@@ -8,6 +8,8 @@ from models import Base
 from responses import UserCreateBody, ResponseCreateUser, UserCreateResponse
 from operations import add_user
 import security
+import premium_access
+import rbac
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,6 +19,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Saas Application", lifespan=lifespan)
 
 app.include_router(security.router)
+app.include_router(premium_access.router)
+app.include_router(rbac.router)
 
 @app.post(
 	"/register/user",

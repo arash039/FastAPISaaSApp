@@ -1,15 +1,23 @@
-GITHUB_CLIENT_ID = "Ov23li5Afzhg8v32g43a"
-GITHUB_CLIENT_SECRET = "2836342c38547db6b464b42715fad23a712c8fd4"
-GITHUB_REDIRECT_URI = "http://localhost:8000/github/auth/token"
-GITHUB_AUTHORIZATION_URL = "https://github.com/login/oauth/authorize"
-
 import httpx
+from dotenv import load_dotenv
+import os
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2
 from sqlalchemy.orm import Session
 from models import User
 from operations import get_user
 from db_connection import get_session
+
+from dotenv import load_dotenv
+import os
+
+# Load environment variables from .env file
+load_dotenv()
+
+GITHUB_CLIENT_ID = os.getenv("GITHUB_CLIENT_ID")
+GITHUB_CLIENT_SECRET = os.getenv("GITHUB_CLIENT_SECRET")
+GITHUB_REDIRECT_URI = os.getenv("GITHUB_REDIRECT_URI")
+GITHUB_AUTHORIZATION_URL = "https://github.com/login/oauth/authorize"
 
 def resolve_github_token(
 		access_token: str = Depends(OAuth2()),

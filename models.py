@@ -21,3 +21,4 @@ class User(Base):
 	)
 	hashed_password: Mapped[str] = mapped_column()
 	role: Mapped[Role] = mapped_column(default=Role.basic)
+	totp_secret: Mapped[str] = mapped_column(nullable=True)
